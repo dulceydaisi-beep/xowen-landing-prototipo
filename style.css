@@ -1,0 +1,456 @@
+/* VARIABLES DE COLOR (Cambiá esto para adaptar la plantilla a cada juego) */
+:root {
+    --bg-dark: #0f1016;
+    --bg-card: #1a1c26;
+    --primary-color: #7c3aed; /* Color principal del juego (botones y detalles) */
+    --primary-hover: #6d28d9;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* PORTADA (HERO) CON FONDO EN MOVIMIENTO */
+.hero {
+    height: 85vh;
+    min-height: 460px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-bg-slideshow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: cambiarImagenZoom 18s infinite;
+}
+
+/* Escalonamos cada imagen (3 imágenes x 6s cada una = 18s total) */
+.hero-slide:nth-child(2) {
+    animation-delay: 6s;
+}
+
+.hero-slide:nth-child(3) {
+    animation-delay: 12s;
+}
+
+/* Velo suave para que el texto siempre tenga buen contraste sin ser un negro opaco */
+.hero-overlay {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(
+        to bottom,
+        rgba(15, 16, 22, 0.45),
+        rgba(15, 16, 22, 0.72)
+    );
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.tag {
+    background-color: var(--primary-color);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.subtitle {
+    max-width: 600px;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+@keyframes cambiarImagenZoom {
+    0% {
+        opacity: 0;
+        transform: scale(1);
+    }
+    8% {
+        opacity: 1;
+    }
+    33% {
+        opacity: 1;
+    }
+    41% {
+        opacity: 0;
+        transform: scale(1.08);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.08);
+    }
+}
+
+
+/* BOTONES */
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-primary, .btn-secondary {
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: transform 0.2s, background-color 0.2s;
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    border: 2px solid var(--text-main);
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    background-color: var(--text-main);
+    color: var(--bg-dark);
+}
+
+/* SECCIÓN SOBRE EL JUEGO */
+.about {
+    padding: 80px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-text h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--primary-color);
+    padding-left: 15px;
+}
+
+.about-text p {
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.about-media img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* CARACTERÍSTICAS */
+.features {
+    padding: 60px 0;
+    background-color: #13151d;
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background-color: var(--bg-card);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: left;
+    border-top: 3px solid var(--primary-color);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* CTA FINAL */
+.cta-section {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.cta-section h2 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.cta-section p {
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #1f222e;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* ADAPTABLE A CELULARES */
+@media (max-width: 768px) {
+    .about {
+        grid-template-columns: 1fr;
+    }
+}
+/* EFECTO SCROLL REVEAL (APARICIÓN GRADUAL) */
+.reveal {
+    opacity: 0;
+    transform: translateY(95px);
+    transition: opacity 1.0s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Opcional: que las tarjetas aparezcan escalonadas una tras otra */
+.cards-grid .card:nth-child(2) {
+    transition-delay: 0.15s;
+}
+.cards-grid .card:nth-child(3) {
+    transition-delay: 0.3s;
+}
+/* CINTA CONTINUA (MARQUEE) + DETALLE AL PASAR EL MOUSE */
+.marquee-section {
+    padding: 70px 0;
+    text-align: center;
+    overflow: hidden;
+}
+
+.marquee-hint {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 8px;
+    margin-bottom: 35px;
+}
+
+.marquee-wrapper {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.marquee-track {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    animation: moverCinta 28s linear infinite;
+}
+
+/* Al pasar el mouse por la cinta, se pausa para poder leer tranquilo */
+.marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee-card {
+    width: 280px;
+    flex-shrink: 0;
+    background-color: var(--bg-card);
+    border: 1px solid #262938;
+    border-top: 3px solid var(--primary-color);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: left;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.marquee-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+.badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--primary-color);
+    margin-bottom: 12px;
+}
+
+/* Información extra que se destaca al apoyar el mouse sobre la tarjeta */
+.card-detail {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    opacity: 0.75;
+    transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+.marquee-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: var(--primary-color);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.marquee-card:hover .card-detail {
+    opacity: 1;
+    color: var(--text-main);
+}
+
+@keyframes moverCinta {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        /* Se desplaza la mitad exacta porque duplicamos las 4 tarjetas */
+        transform: translateX(-50%);
+    }
+}
+/* PESTAÑAS (TABS) */
+.tabs-section {
+    padding: 75px 0;
+    background-color: #13151d;
+    text-align: center;
+}
+
+.tabs-section h2 {
+    font-size: 2rem;
+    margin-bottom: 28px;
+}
+
+.tabs-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.tab-btn {
+    background-color: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid #2a2e3d;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.tab-btn:hover {
+    color: var(--text-main);
+    border-color: var(--primary-color);
+}
+
+.tab-btn.active {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+}
+
+.tabs-content {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.tab-panel {
+    display: none;
+    background-color: var(--bg-card);
+    border: 1px solid #262938;
+    border-radius: 12px;
+    padding: 28px;
+    text-align: left;
+}
+
+.tab-panel.active {
+    display: block;
+    animation: fadeTab 0.3s ease;
+}
+
+.tab-panel h3 {
+    margin-bottom: 10px;
+    font-size: 1.25rem;
+}
+
+.tab-panel p {
+    color: var(--text-muted);
+}
+
+@keyframes fadeTab {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
