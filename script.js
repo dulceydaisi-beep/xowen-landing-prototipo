@@ -45,3 +45,63 @@ tabButtons.forEach((button) => {
         }
     });
 });
+/* =========================================
+   3. BARRA DE PROGRESO AL HACER SCROLL
+   ========================================= */
+const scrollProgress = document.querySelector(".scroll-progress");
+
+if (scrollProgress) {
+    window.addEventListener("scroll", () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+        scrollProgress.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    });
+}
+
+/* =========================================
+   4. ALTERNAR TEMA (GTA / RED DEAD)
+   ========================================= */
+const themeToggle = document.getElementById("themeToggle");
+
+if (themeToggle) {
+    const syncThemeLabel = () => {
+        const current = document.body.dataset.theme === "reddead" ? "RED DEAD" : "GTA";
+        themeToggle.textContent = `TEMA: ${current}`;
+    };
+
+    syncThemeLabel();
+
+    themeToggle.addEventListener("click", () => {
+        const nextTheme = document.body.dataset.theme === "reddead" ? "gta" : "reddead";
+        document.body.dataset.theme = nextTheme;
+        syncThemeLabel();
+    });
+}
+
+/* =========================================
+   5. LIGHTBOX EN GALERÍA
+   ========================================= */
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxClose = document.getElementById("lightboxClose");
+
+if (lightbox && lightboxImg && lightboxClose) {
+    document.querySelectorAll(".gallery-item img").forEach((img) => {
+        img.addEventListener("click", () => {
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightbox.classList.add("is-open");
+            lightbox.setAttribute("aria-hidden", "false");
+        });
+    });
+
+    const closeLightbox = () => {
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+    };
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+    });
+}

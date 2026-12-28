@@ -12,6 +12,8 @@
     <!-- 1. BARRA SUPERIOR FIJA (ESTILO EDITORIAL) -->
     <header class="topbar">
         <div class="topbar-inner">
+         <div class="scroll-progress" aria-hidden="true"></div>
+   
             <!-- PLACEHOLDER: Logo o nombre corto del juego -->
             <a href="#top" class="brand">NOMBRE DEL JUEGO</a>
             <nav class="nav-links" aria-label="Navegación principal">
@@ -21,6 +23,10 @@
             </nav>
             <!-- PLACEHOLDER: Acción principal (Demo / Wishlist / Descargar) -->
             <a href="#cierre" class="btn-nav">JUGAR / INFO</a>
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar tema visual">
+    TEMA: GTA
+</button>
+
         </div>
     </header>
 
@@ -149,6 +155,12 @@
             <a href="#top">Inicio</a>
         </div>
     </footer>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">✕</button>
+    <img id="lightboxImg" src="" alt="Vista ampliada de captura">
+</div>
+
 
     <script src="script.js"></script>
 </body>

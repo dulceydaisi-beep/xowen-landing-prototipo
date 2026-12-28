@@ -427,3 +427,100 @@ img {
         grid-template-columns: 1fr;
     }
 }
+/* =========================================
+   10. DETALLES EDITORIALES ESTILO ROCKSTAR
+   ========================================= */
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-toggle {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.scroll-progress {
+    height: 3px;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.08s linear;
+}
+
+/* Bordes más rectos y aire de póster */
+.btn-nav,
+.btn-primary,
+.btn-secondary,
+.tab-btn,
+.tab-panel,
+.feature-media img,
+.gallery-item img {
+    border-radius: 2px;
+}
+
+.section-header {
+    border-left: 4px solid var(--accent);
+    padding-left: 18px;
+}
+
+/* Viñeta sutil sobre las fotos para que el texto siempre tenga contraste */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 -90px 120px rgba(0, 0, 0, 0.75);
+    z-index: 1;
+}
+
+/* Lightbox para capturas */
+.gallery-item img {
+    cursor: zoom-in;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 300;
+}
+
+.lightbox.is-open {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: min(1100px, 95vw);
+    max-height: 85vh;
+    border: 1px solid var(--border);
+}
+
+.lightbox-close {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
