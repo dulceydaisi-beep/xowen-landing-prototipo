@@ -10,25 +10,24 @@
 <body data-theme="gta">
 
     <!-- 1. BARRA SUPERIOR FIJA (ESTILO EDITORIAL) -->
-    <header class="topbar">
+        <header class="topbar">
         <div class="topbar-inner">
-         <div class="scroll-progress" aria-hidden="true"></div>
-   
-            <!-- PLACEHOLDER: Logo o nombre corto del juego -->
             <a href="#top" class="brand">NOMBRE DEL JUEGO</a>
             <nav class="nav-links" aria-label="Navegación principal">
                 <a href="#novedades">Novedades</a>
                 <a href="#modos">Modos</a>
                 <a href="#galeria">Galería</a>
             </nav>
-            <!-- PLACEHOLDER: Acción principal (Demo / Wishlist / Descargar) -->
-            <a href="#cierre" class="btn-nav">JUGAR / INFO</a>
-            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar tema visual">
-    TEMA: GTA
-</button>
-
+            <div class="topbar-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar tema visual">
+                    TEMA: GTA
+                </button>
+                <a href="#cierre" class="btn-nav">JUGAR / INFO</a>
+            </div>
         </div>
+        <div class="scroll-progress" aria-hidden="true"></div>
     </header>
+
 
     <!-- 2. PORTADA (HERO) A PANTALLA COMPLETA -->
     <section id="top" class="hero">
@@ -54,6 +53,23 @@
             </div>
         </div>
     </section>
+
+        <div class="ticker" aria-label="Avisos de la plantilla">
+        <div class="ticker-track">
+            <span>PLANTILLA MODULAR XOWEN</span>
+            <span>•</span>
+            <span>PLACEHOLDER: TEMPORADA / PARCHE</span>
+            <span>•</span>
+            <span>SOPORTE TEMAS GTA / RED DEAD</span>
+            <span>•</span>
+            <span>PLANTILLA MODULAR XOWEN</span>
+            <span>•</span>
+            <span>PLACEHOLDER: TEMPORADA / PARCHE</span>
+            <span>•</span>
+            <span>SOPORTE TEMAS GTA / RED DEAD</span>
+        </div>
+    </div>
+
 
     <!-- 3. BLOQUES ALTERNADOS (ESTILO NOVEDADES / MISIONES) -->
     <main>
@@ -156,10 +172,13 @@
         </div>
     </footer>
 
-    <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">✕</button>
-    <img id="lightboxImg" src="" alt="Vista ampliada de captura">
-</div>
+        <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">✕</button>
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Imagen anterior">‹</button>
+        <img id="lightboxImg" src="" alt="Vista ampliada de captura">
+        <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Imagen siguiente">›</button>
+    </div>
+
 
 
     <script src="script.js"></script>

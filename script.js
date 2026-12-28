@@ -105,3 +105,42 @@ if (lightbox && lightboxImg && lightboxClose) {
         if (e.target === lightbox) closeLightbox();
     });
 }
+const galleryImgs = Array.from(document.querySelectorAll(".gallery-item img"));
+const lightboxPrev = document.getElementById("lightboxPrev");
+const lightboxNext = document.getElementById("lightboxNext");
+let currentImgIndex = 0;
+
+const showLightboxAt = (index) => {
+    if (!galleryImgs.length || !lightbox || !lightboxImg) return;
+    currentImgIndex = (index + galleryImgs.length) % galleryImgs.length;
+    const img = galleryImgs[currentImgIndex];
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden", "false");
+};
+
+galleryImgs.forEach((img, idx) => {
+    img.addEventListener("click", () => showLightboxAt(idx));
+});
+
+if (lightboxPrev) {
+    lightboxPrev.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showLightboxAt(currentImgIndex - 1);
+    });
+}
+
+if (lightboxNext) {
+    lightboxNext.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showLightboxAt(currentImgIndex + 1);
+    });
+}
+
+document.addEventListener("keydown", (e) => {
+    if (!lightbox || !lightbox.classList.contains("is-open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") showLightboxAt(currentImgIndex - 1);
+    if (e.key === "ArrowRight") showLightboxAt(currentImgIndex + 1);
+});
