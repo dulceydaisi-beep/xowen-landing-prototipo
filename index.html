@@ -5,26 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- PLACEHOLDER: Título del juego + Estudio -->
     <title>Xowen Studio — Plantilla Landing Juego</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body data-theme="gta">
 
     <!-- 1. BARRA SUPERIOR FIJA (ESTILO EDITORIAL) -->
-        <header class="topbar">
+          <header class="topbar">
+        <!-- Cinta arriba (modo prueba: tono sobrio) -->
+        <div class="ticker ticker--top" aria-label="Avisos de la plantilla">
+            <div class="ticker-track">
+                <span>PLANTILLA MODULAR XOWEN</span>
+                <span>•</span>
+                <span>PLACEHOLDER: TEMPORADA / PARCHE</span>
+                <span>•</span>
+                <span>SOPORTE TEMAS GTA / RED DEAD</span>
+                <span>•</span>
+                <span>PLANTILLA MODULAR XOWEN</span>
+                <span>•</span>
+                <span>PLACEHOLDER: TEMPORADA / PARCHE</span>
+                <span>•</span>
+                <span>SOPORTE TEMAS GTA / RED DEAD</span>
+            </div>
+        </div>
+
         <div class="topbar-inner">
+            <!-- PLACEHOLDER: Logo o nombre corto del juego -->
             <a href="#top" class="brand">NOMBRE DEL JUEGO</a>
+
             <nav class="nav-links" aria-label="Navegación principal">
-                <a href="#novedades">Novedades</a>
-                <a href="#modos">Modos</a>
-                <a href="#galeria">Galería</a>
+                <div class="nav-item has-dropdown">
+                    <button type="button" class="nav-trigger" aria-expanded="false">
+                        Novedades <span class="chev">⌄</span>
+                    </button>
+                    <div class="nav-dropdown" role="menu">
+                        <a href="#novedades">Destacados</a>
+                        <a href="#cierre">Notas de parche</a>
+                    </div>
+                </div>
+
+                <a href="#modos" class="nav-link-direct">Modos</a>
+
+                <div class="nav-item has-dropdown">
+                    <button type="button" class="nav-trigger" aria-expanded="false">
+                        Galería <span class="chev">⌄</span>
+                    </button>
+                    <div class="nav-dropdown" role="menu">
+                        <a href="#galeria">Capturas</a>
+                        <a href="#top">Arte conceptual</a>
+                    </div>
+                </div>
             </nav>
+
             <div class="topbar-actions">
                 <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar tema visual">
                     TEMA: GTA
                 </button>
                 <a href="#cierre" class="btn-nav">JUGAR / INFO</a>
+                <button type="button" class="icon-btn" id="searchBtn" aria-label="Buscar (placeholder)">🔍</button>
+                <button type="button" class="icon-btn" id="loginBtn" aria-label="Iniciar sesión (placeholder)">👤</button>
             </div>
         </div>
+
         <div class="scroll-progress" aria-hidden="true"></div>
     </header>
 
@@ -54,22 +98,7 @@
         </div>
     </section>
 
-        <div class="ticker" aria-label="Avisos de la plantilla">
-        <div class="ticker-track">
-            <span>PLANTILLA MODULAR XOWEN</span>
-            <span>•</span>
-            <span>PLACEHOLDER: TEMPORADA / PARCHE</span>
-            <span>•</span>
-            <span>SOPORTE TEMAS GTA / RED DEAD</span>
-            <span>•</span>
-            <span>PLANTILLA MODULAR XOWEN</span>
-            <span>•</span>
-            <span>PLACEHOLDER: TEMPORADA / PARCHE</span>
-            <span>•</span>
-            <span>SOPORTE TEMAS GTA / RED DEAD</span>
-        </div>
-    </div>
-
+        
 
     <!-- 3. BLOQUES ALTERNADOS (ESTILO NOVEDADES / MISIONES) -->
     <main>

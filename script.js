@@ -144,3 +144,49 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") showLightboxAt(currentImgIndex - 1);
     if (e.key === "ArrowRight") showLightboxAt(currentImgIndex + 1);
 });
+/* =========================================
+   6. MENÚS DESPLEGABLES + LUPA / PERFIL
+   ========================================= */
+const dropdownItems = document.querySelectorAll(".nav-item.has-dropdown");
+
+dropdownItems.forEach((item) => {
+    const trigger = item.querySelector(".nav-trigger");
+    if (!trigger) return;
+
+    trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !item.classList.contains("is-open");
+
+        dropdownItems.forEach((other) => {
+            other.classList.remove("is-open");
+            const t = other.querySelector(".nav-trigger");
+            if (t) t.setAttribute("aria-expanded", "false");
+        });
+
+        item.classList.toggle("is-open", willOpen);
+        trigger.setAttribute("aria-expanded", String(willOpen));
+    });
+});
+
+document.addEventListener("click", () => {
+    dropdownItems.forEach((item) => {
+        item.classList.remove("is-open");
+        const t = item.querySelector(".nav-trigger");
+        if (t) t.setAttribute("aria-expanded", "false");
+    });
+});
+
+const searchBtn = document.getElementById("searchBtn");
+const loginBtn = document.getElementById("loginBtn");
+
+if (searchBtn) {
+    searchBtn.addEventListener("click", () => {
+        alert("Placeholder: Buscador de la plantilla (sin backend todavía).");
+    });
+}
+
+if (loginBtn) {
+    loginBtn.addEventListener("click", () => {
+        alert("Placeholder: Inicio de sesión / cuenta (sin backend todavía).");
+    });
+}
